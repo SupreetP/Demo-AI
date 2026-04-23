@@ -1,0 +1,297 @@
+Skip to content
+
+
+suppii
+suppii's Workspace
+Create something new
+Import code or design
+Home
+Projects
+Published Projects
+Security
+Settings
+Learn
+Documentation
+Your Starter Plan
+Approaching your usage limit
+Free Apps
+7/10 created
+Agent credits
+44% used
+Cloud credits
+0% used
+
+Upgrade to Replit Core
+Install Replit on
+•
+Changelog
+
+
+suppii
+suppii's Workspace
+Hi suppii, what do you want to make?
+
+Build a website or web app for…
+
+Pasted-Take-Home-Exercise-AI-Assisted-Call-Review-System-Overv_1776976777149.txt
+
+
+
+Website
+
+
+
+
+Website
+
+Mobile
+
+Animation
+
+Slides
+
+Design
+
+Data Visualization
+
+3D Game
+
+Spreadsheet
+
+Document
+
+Try an example prompt
+
+B2B project management app
+
+Freelance client portal
+
+AI sales assistant
+Your recent Projects
+View All
+Waiting for you
+
+Resume Matcher Pro
+·
+21 minutes ago
+ChatConnect
+ChatConnect
+·
+5 months ago
+DigitalCanvasPortfolio
+DigitalCanvasPortfolio
+·
+9 months ago
+Home - Replit
+
+Pasted-Take-Home-Exercise-AI-Assisted-Call-Review-System-Overv_1776976777149.txt
+Take-Home Exercise: AI-Assisted Call
+Review System
+Overview
+Your team is building an internal tool used to review and manage the outcomes of customer
+calls.
+For each call, the system receives:
+●
+a transcript
+●
+the intended goal of the call (e.g., schedule an appointment, collect payment, resolve an
+issue)
+The system attempts to determine what happened during the call. In some cases, the outcome
+is clear. In others, it is ambiguous, incomplete, or potentially incorrect.
+Some calls can be handled automatically. Others require human review.
+Your task is to design and build a simple version of this system.
+The Problem
+Given a set of calls, your system should:
+●
+Determine an outcome for each call
+●
+Decide which calls can be handled automatically vs. require human review
+●
+Provide a way for an internal user to review and correct outcomes
+There is no predefined outcome taxonomy. You should define what outcomes exist and how
+they are assigned.
+You should assume:
+●
+Transcripts may be noisy, incomplete, or ambiguous
+●
+Not all calls cleanly map to a single outcome
+●
+Incorrect outcomes may have real operational or compliance implications
+Domain Considerations
+In real-world systems, call outcomes are often more nuanced than simply “successful” or
+“unsuccessful.
+”
+For example:
+●
+Some calls never connect (e.g., busy, no answer)
+●
+Some reach voicemail, with varying degrees of success
+●
+Some involve partial engagement (e.g.,
+“call me later”)
+●
+Some result in explicit refusal or opt-out
+●
+Some interactions may require escalation or manual review
+Additionally:
+●
+Outcomes are not always mutually exclusive
+●
+The cost of being wrong varies depending on the situation
+●
+Some categories of calls may always require human review
+You should take these into account when designing your system.
+Expectations
+Your system should include:
+●
+A backend that ingests and stores calls
+●
+A mechanism for determining outcomes (you are encouraged to use an LLM where
+appropriate)
+●
+A clear way to represent:
+○
+system-generated outcomes
+○
+final, human-validated outcomes
+○
+whether a call requires review
+●
+A simple interface where a user can:
+○
+view calls that need review
+○
+inspect the transcript and relevant context
+○
+accept, reject, or modify the outcome
+How you design these pieces is up to you.
+Dataset
+We will provide a dataset of sample calls that includes:
+●
+clear cases
+●
+ambiguous cases
+●
+noisy or incomplete transcripts
+●
+edge cases
+You should also add at least 5 additional example calls that:
+●
+expose edge cases
+●
+challenge your system’s assumptions
+●
+highlight failure modes
+AI Usage
+You are encouraged and expected to use AI development tools (e.g. Claude, Codex, Copilot) as
+part of your workflow.
+Additionally, your system should use an LLM for at least one meaningful task (e.g.,
+classification, reasoning, ambiguity detection). However, you should consider:
+●
+where it is appropriate to rely on AI
+●
+where it is not
+●
+how you validate or constrain its output
+Deliverables
+A shared Github or Gitlab repository that contains:
+●
+A working system (backend + frontend)
+●
+Instructions to run locally
+●
+A README that explains:
+●
+How you approached the problem
+●
+How you defined and structured outcomes
+●
+How your system handles ambiguity and uncertainty
+●
+How and where you used AI
+●
+What tradeoffs you made
+●
+Where the system would break or need improvement
+Evaluation
+We are not looking for a perfect or complete system.
+We are primarily evaluating:
+●
+How you frame and structure the problem
+●
+The decisions you make and how you justify them
+●
+How you incorporate AI into a larger system
+●
+How you handle ambiguity and uncertainty
+●
+Whether the system is coherent and usable
+Notes
+●
+There is no single correct solution
+●
+Make reasonable assumptions and document them
+●
+Keep scope reasonable (this should take a few hours, not days)
+Chat
+
+New Conversation
+
+🤓 Explain a complex thing
+
+Explain Artificial Intelligence so that I can explain it to my six-year-old child.
+
+
+🧠 Get suggestions and create new ideas
+
+Please give me the best 10 travel ideas around the world
+
+
+💭 Translate, summarize, fix grammar and more…
+
+Translate "I love you" French
+
+
+
+AITOPIA
+Hello, how can I help you today?
+
+
+
+Page Content
+Watch The Spy Gone North full HD Free - TheFlixer
+https://theflixertv.to/watch-movie/watch-the-spy-gone-north-full-8111.5580523
+ 🪄 Summarize
+Get a brief overview of the main points and key takeaways
+
+AITOPIA
+The content promotes the movie "The Spy Gone North," emphasizing that it can be watched for free in HD on TheFlixer platform without requiring an account. It offers quick access to streaming and suggests additional movies and shows that viewers might like. The text includes a mix of movie titles, genres, and countries, but its primary focus is on encouraging viewers to watch "The Spy Gone North" online.
+
+
+
+
+AITOPIA
+
+10
+Upgrade
+
+
+
+
+
+ip
+
+
+
+
+Make a Review & Earn Credit ❤
+Chat
+Ask
+Search
+Write
+Image
+ChatFile
+Vision
+Agent
+Full Page
+Invite & Earn

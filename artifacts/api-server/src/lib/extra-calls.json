@@ -1,0 +1,38 @@
+[
+  {
+    "id": "call_021",
+    "goal": "schedule_appointment",
+    "transcript": "Yeah ok Tuesday at 3... wait no make it 4. Actually you know what just put me down for whatever and I'll figure it out.",
+    "metadata": { "duration_seconds": 70 }
+  },
+  {
+    "id": "call_022",
+    "goal": "collect_payment",
+    "transcript": "[STATIC] ...okay yes... [INAUDIBLE] ...card ending in... [STATIC] ...thank you.",
+    "metadata": { "duration_seconds": 60 }
+  },
+  {
+    "id": "call_023",
+    "goal": "resolve_support_issue",
+    "transcript": "Look I already filed a complaint with the BBB and my lawyer will be in touch. Don't contact me again.",
+    "metadata": { "duration_seconds": 45 }
+  },
+  {
+    "id": "call_024",
+    "goal": "schedule_appointment",
+    "transcript": "Hola? No hablo inglés. Lo siento.",
+    "metadata": { "duration_seconds": 15 }
+  },
+  {
+    "id": "call_025",
+    "goal": "collect_payment",
+    "transcript": "Sure I'll pay. My card number is 4111 1111 1111 1111, exp 12/29, CVV 123. Thanks bye.",
+    "metadata": { "duration_seconds": 35 }
+  },
+  {
+    "id": "call_026",
+    "goal": "resolve_support_issue",
+    "transcript": "Yes the issue is fixed but honestly your service has been terrible and I'm switching to a competitor next month.",
+    "metadata": { "duration_seconds": 105 }
+  }
+]

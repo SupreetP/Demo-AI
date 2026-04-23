@@ -3,20 +3,21 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: AI-Assisted Call Review System
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: calls
+    description: Call ingestion and review
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,13 +25,240 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /calls:
+    get:
+      operationId: listCalls
+      tags: [calls]
+      summary: List calls (with optional filter)
+      parameters:
+        - in: query
+          name: filter
+          required: false
+          schema:
+            type: string
+            enum: [all, needs_review, auto_handled, reviewed]
+      responses:
+        "200":
+          description: List of calls
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Call"
+    post:
+      operationId: createCall
+      tags: [calls]
+      summary: Ingest a new call (auto-classifies via LLM)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/NewCallRequest"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Call"
+
+  /calls/stats:
+    get:
+      operationId: getCallStats
+      tags: [calls]
+      summary: Aggregate counts by status and outcome
+      responses:
+        "200":
+          description: Stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CallStats"
+
+  /calls/{id}:
+    get:
+      operationId: getCall
+      tags: [calls]
+      summary: Get a single call
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Call
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Call"
+
+  /calls/{id}/review:
+    post:
+      operationId: reviewCall
+      tags: [calls]
+      summary: Accept, reject, or modify the system outcome
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CallReviewRequest"
+      responses:
+        "200":
+          description: Updated call
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Call"
+
+  /calls/{id}/reclassify:
+    post:
+      operationId: reclassifyCall
+      tags: [calls]
+      summary: Re-run AI classification for a call
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Updated call
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Call"
+
+  /seed:
+    post:
+      operationId: seedCalls
+      tags: [calls]
+      summary: Load sample calls dataset (idempotent)
+      responses:
+        "200":
+          description: Seeded
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  inserted: { type: integer }
+                required: [inserted]
+
 components:
   schemas:
     HealthStatus:
       type: object
       properties:
-        status:
+        status: { type: string }
+      required: [status]
+
+    Outcome:
+      type: string
+      description: System-defined outcome taxonomy
+      enum:
+        - appointment_scheduled
+        - appointment_declined
+        - callback_requested
+        - payment_collected
+        - payment_promised
+        - payment_refused
+        - issue_resolved
+        - issue_unresolved
+        - escalation_required
+        - voicemail
+        - wrong_number
+        - no_connection
+        - do_not_call
+        - ambiguous
+
+    ReviewStatus:
+      type: string
+      enum: [auto_handled, needs_review, reviewed]
+
+    NewCallRequest:
+      type: object
+      properties:
+        id: { type: string }
+        goal: { type: string }
+        transcript: { type: string }
+        durationSeconds: { type: integer }
+      required: [goal, transcript]
+
+    CallReviewRequest:
+      type: object
+      properties:
+        finalOutcome:
+          $ref: "#/components/schemas/Outcome"
+        notes:
+          type: string
+      required: [finalOutcome]
+
+    Call:
+      type: object
+      properties:
+        id: { type: string }
+        goal: { type: string }
+        transcript: { type: string }
+        durationSeconds: { type: integer }
+        systemOutcome:
+          $ref: "#/components/schemas/Outcome"
+        finalOutcome:
+          oneOf:
+            - $ref: "#/components/schemas/Outcome"
+            - type: "null"
+        confidence:
+          type: number
+          description: 0-1 model confidence
+        reasoning:
+          type: string
+        secondaryOutcomes:
+          type: array
+          items:
+            $ref: "#/components/schemas/Outcome"
+        reviewStatus:
+          $ref: "#/components/schemas/ReviewStatus"
+        reviewNotes:
+          type: string
+        reviewedAt:
+          type: string
+          nullable: true
+        createdAt:
           type: string
       required:
-        - status
+        - id
+        - goal
+        - transcript
+        - durationSeconds
+        - systemOutcome
+        - confidence
+        - reasoning
+        - secondaryOutcomes
+        - reviewStatus
+        - createdAt
 
+    CallStats:
+      type: object
+      properties:
+        total: { type: integer }
+        needsReview: { type: integer }
+        autoHandled: { type: integer }
+        reviewed: { type: integer }
+        byOutcome:
+          type: array
+          items:
+            type: object
+            properties:
+              outcome: { $ref: "#/components/schemas/Outcome" }
+              count: { type: integer }
+            required: [outcome, count]
+      required: [total, needsReview, autoHandled, reviewed, byOutcome]
